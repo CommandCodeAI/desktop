@@ -237,7 +237,7 @@ case "$operating_system:$machine_architecture" in
 		short_artifact=""
 		;;
 	Darwin:*)
-		fail "The current macOS preview supports Apple silicon only."
+		fail "The current macOS preview supports Apple silicon and Intel x64 only."
 		;;
 	Linux:*)
 		fail "The current Linux preview supports x64 only."

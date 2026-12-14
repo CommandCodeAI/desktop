@@ -2,7 +2,7 @@
 
 Please do not report security vulnerabilities in public GitHub issues or
 Discord channels. Use GitHub's
-[private vulnerability report](https://github.com/CommandCodeAI/gui/security/advisories/new)
+[private vulnerability report](https://github.com/CommandCodeAI/desktop/security/advisories/new)
 so the Command Code team can investigate with you privately.
 
 If GitHub reporting is unavailable, email
@@ -16,12 +16,16 @@ If GitHub reporting is unavailable, email
 We will acknowledge the report, investigate it, and coordinate disclosure with
 you when appropriate.
 
-## Preview-build safety
+## Build integrity and signing
 
-Version 0.1.0 is an unsigned preview. Use only the direct download link in the
-official [CommandCodeAI/gui repository](https://github.com/CommandCodeAI/gui)
-and verify the SHA-256 digest documented in `INSTALL.md`.
+Get Command Code only from the official
+[CommandCodeAI/desktop repository](https://github.com/CommandCodeAI/desktop)
+or its one-line installers, which verify GitHub's published SHA-256 digest
+before installing.
 
-The digest confirms that a download matches the file we published; it does not
-replace operating-system code signing. Signed and notarized builds are planned
-for the production release.
+macOS releases are signed with a Developer ID and notarized; the macOS
+installer stops if either check fails. The Windows installer is not yet
+Authenticode signed, so the PowerShell installer asks for explicit
+confirmation after the SHA-256 check passes. A digest confirms that a download
+matches the file published on GitHub; it complements, but does not replace,
+operating-system code signing.
