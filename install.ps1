@@ -110,13 +110,16 @@ try {
 	}
 
 	$Signature = Get-AuthenticodeSignature -FilePath $InstallerPath
-	if ($Signature.Status -ne [System.Management.Automation.SignatureStatus]::Valid) {
+	if ($Signature.Status -eq [System.Management.Automation.SignatureStatus]::NotSigned) {
 		Write-Warning "This preview is not yet Authenticode signed."
-		$Confirmation = Read-Host "Continue with the official verified installer? [y/N]"
+		$Confirmation = Read-Host "Continue with the official SHA-256-verified installer? [y/N]"
 		if ($Confirmation -notmatch "^(y|yes)$") {
 			Stop-Install "Installation cancelled."
 		}
 		Unblock-File -Path $InstallerPath
+	}
+	elseif ($Signature.Status -ne [System.Management.Automation.SignatureStatus]::Valid) {
+		Stop-Install "The installer's Authenticode signature is invalid or untrusted ($($Signature.Status)). Installation stopped."
 	}
 
 	$Process = Start-Process -FilePath $InstallerPath -PassThru -Wait
