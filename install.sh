@@ -296,8 +296,12 @@ done <<EOF
 $release_versions
 EOF
 
-[ -n "$artifact_name" ] ||
+if [ -z "$artifact_name" ]; then
+	if [ -n "${COMMANDCODE_VERSION:-}" ]; then
+		fail "No $platform package was found in v$release_versions."
+	fi
 	fail "No verified $platform package was found in the 20 newest releases."
+fi
 asset_digest="$(printf '%s\n' "$asset_metadata" | sed -n '1p')"
 asset_url="$(printf '%s\n' "$asset_metadata" | sed -n '2p')"
 

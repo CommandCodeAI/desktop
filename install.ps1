@@ -75,6 +75,9 @@ foreach ($CandidateRelease in $Releases) {
 }
 
 if (-not $Release -or -not $Asset -or -not $ArtifactName) {
+	if ($env:COMMANDCODE_VERSION) {
+		Stop-Install "No Windows x64 package was found in v$Version."
+	}
 	Stop-Install "No verified Windows x64 package was found in the 20 newest releases."
 }
 if (-not $Asset.digest -or -not $Asset.digest.StartsWith("sha256:")) {
